@@ -1,0 +1,16 @@
+{
+ "build dates": {
+  "holdings": 390,
+  "shares": 9.9,
+  "spy": 8.62,
+  "back_at_cost": 85.13,
+  "median_months": 1.17
+ },
+ "held-back dates": {
+  "holdings": 192,
+  "shares": 4.62,
+  "spy": 4.89,
+  "back_at_cost": 76.56,
+  "median_months": 1.55
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "at or above cost": {
+  "delta": 0.1,
+  "one_month": false,
+  "at_or_above_cost": true,
+  "exit": "hold",
+  "entry_filter": "earnings"
+ },
+ "any strike": {
+  "delta": 0.1,
+  "one_month": false,
+  "at_or_above_cost": false,
+  "exit": "hold",
+  "entry_filter": ""
+ }
+}
