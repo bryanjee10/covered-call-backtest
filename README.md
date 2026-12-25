@@ -16,7 +16,10 @@ So every result here is the call's own profit or loss **against holding the same
 
 ## Results
 
-February 2019 to June 2024. Amounts are percentages of the share price on the day the call was sold, after costs.
+**February 2019 to June 2024: none of the 20 passed.** The closest was 0.10 delta, 2 weeks, at or above cost, no earnings. Its range starts just below zero, 1.1% of its trades lost over ten premiums, and its worst 5% lost 50.3% of the premium.
+
+<details>
+<summary>All 20 versions against the pass marks</summary>
 
 | Version | Trades | Won | Premium | Result per trade | 95% range | Lost over 10 premiums | Worst 5% of trades | Worst 3 months |
 |---|---|---|---|---|---|---|---|---|
@@ -42,10 +45,7 @@ February 2019 to June 2024. Amounts are percentages of the share price on the da
 | 0.10 delta, 2 weeks, at or above cost, premium 0.5%+ | 101 | 95% | 0.54 | +0.13 | -0.31 to +0.46 | 4.0% | 71% | 13 |
 | **To pass** | | | | | **above zero** | **under 1%** | **under 50%** | **12 or less** |
 
-- **Worst 5% of trades:** what they lost together, as a share of all the premium collected.
-- **Worst 3 months:** the loss over the worst three months in a row, counted in months of average premium.
-
-The closest was 0.10 delta, 2 weeks, at or above cost, no earnings. Its range starts just below zero, 1.1% of its trades lost over ten premiums, and its worst 5% lost 50.3% of the premium.
+</details>
 
 **Held-back dates, July 2024 to 11 December 2026.** All 20 versions had already failed, so these couldn't rescue any of them. They only show whether recent markets give the same answer.
 
@@ -53,6 +53,11 @@ The closest was 0.10 delta, 2 weeks, at or above cost, no earnings. Its range st
 |---|---|---|---|---|---|---|---|---|
 | 0.10 delta, 2 weeks, at or above cost, no earnings | 230 | 96% | 0.18 | -0.10 | -0.37 to +0.09 | 3.5% | 145% | 21 |
 | 0.10 delta, 2 weeks, any strike | 1,206 | 92% | 0.28 | -0.27 | -0.47 to -0.09 | 5.2% | 165% | 10 |
+
+In both tables, amounts are percentages of the share price on the day the call was sold, after costs.
+
+- **Worst 5% of trades:** what they lost together, as a share of all the premium collected.
+- **Worst 3 months:** the loss over the worst three months in a row, counted in months of average premium.
 
 **The shares with no calls sold:** the 390 holdings gained 9.9% against 8.6% for SPY on the same dates, on average, and 85% of them got back to cost. On the held-back dates it was 4.6% against 4.9%. The calls gave part of those recoveries away.
 
@@ -103,25 +108,26 @@ The trades behind every table are in `results/`, so these need no market data an
 
 ```
 pip install -r requirements.txt
-python -m unittest                          43 tests: each rule on a made-up market, and each table against the trades
+python -m unittest
 python scripts/make_charts.py
 ```
 
-To rebuild everything from the raw data, allow several hours for the downloads:
+The 43 tests check each rule on a made-up market, and each table above against the trades. The last line draws the charts again.
 
-```
-python scripts/download.py                  share prices, index members, earnings dates, BXMD
-python scripts/download_quotes.py --bulk    option quotes up to about April 2022
-python scripts/download_quotes.py --daily   the rest. Safe to stop and restart
-python scripts/build_tables.py
+To rebuild everything from the raw data, run these in order. Allow several hours for the downloads.
 
-python scripts/check_data.py                20 checks, including pass mark 1 and a test for looking ahead
-python scripts/run_versions.py              the 20 versions
-python scripts/run_held_back.py             refuses to run twice
-python scripts/check_by_hand.py             recomputes 20 trades from the raw files without the engine: all match
-python scripts/check_limits.py              the missing strikes
-python scripts/check_second_source.py       1,055 calls against a paid vendor: 98% of bids match to the cent
-```
+| Command | What it does |
+|---|---|
+| `python scripts/download.py` | Share prices, index members, earnings dates and BXMD |
+| `python scripts/download_quotes.py --bulk` | Option quotes up to about April 2022 |
+| `python scripts/download_quotes.py --daily` | The rest. Safe to stop and restart |
+| `python scripts/build_tables.py` | Cuts the downloads down to three small tables |
+| `python scripts/check_data.py` | 20 checks, including pass mark 1 and a test for looking ahead |
+| `python scripts/run_versions.py` | The 20 versions |
+| `python scripts/run_held_back.py` | The two finalists on the held-back dates. It refuses to run twice, so delete `results/held_back.csv` first |
+| `python scripts/check_by_hand.py` | Works out 20 trades again from the raw files, without the engine. All match |
+| `python scripts/check_limits.py` | The missing strikes |
+| `python scripts/check_second_source.py` | Compares 1,055 calls with a paid vendor. 98% of bids match to the cent |
 
 The rules are in `covered_calls/strategy.py`, and the pass marks are in `covered_calls/scoring.py`.
 
